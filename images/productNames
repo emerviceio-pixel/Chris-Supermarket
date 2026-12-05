@@ -1,0 +1,37 @@
+Expected photo file names. Save each product photo at exactly this path (JPG).
+If a file is missing, the site shows the emoji instead.
+
+# Grains and flour
+images/grains-and-flour/royal-aroma-rice-5-kg.jpg   <- Royal Aroma rice, 5 kg
+images/grains-and-flour/royal-aroma-rice-25-kg.jpg   <- Royal Aroma rice, 25 kg
+images/grains-and-flour/perfumed-jasmine-rice-5-kg.jpg   <- Perfumed jasmine rice, 5 kg
+images/grains-and-flour/local-rice-5-kg.jpg   <- Local rice, 5 kg
+
+
+# Tins and sauces
+images/tins-and-sauces/gino-tomato-paste-400-g.jpg   <- Gino tomato paste, 400 g
+images/tins-and-sauces/gino-tomato-paste-210-g.jpg   <- Gino tomato paste, 210 g
+images/tins-and-sauces/sardines-in-oil-125-g.jpg   <- Sardines in oil, 125 g
+images/tins-and-sauces/mackerel-in-tomato-sauce-425-g.jpg   <- Mackerel in tomato sauce, 425 g
+
+
+# Milk and breakfast
+images/milk-and-breakfast/peak-milk-tin-170-g.jpg   <- Peak milk tin, 170 g
+images/milk-and-breakfast/peak-milk-tin-400-g.jpg   <- Peak milk tin, 400 g
+images/milk-and-breakfast/peak-milk-powder-400-g.jpg   <- Peak milk powder, 400 g
+images/milk-and-breakfast/milo-400-g.jpg   <- Milo, 400 g
+
+
+# Drinks
+images/drinks/sachet-water-bag-of-30.jpg   <- Sachet water, Bag of 30
+images/drinks/bottled-water-1-5-l-pack-of-6.jpg   <- Bottled water, 1.5 L, pack of 6
+images/drinks/bottled-water-75-cl-pack-of-12.jpg   <- Bottled water, 75 cl, pack of 12
+images/drinks/malta-guinness-pack-of-6.jpg   <- Malta Guinness, Pack of 6
+
+
+
+# Home and body
+images/home-and-body/lux-soap-pack-of-3.jpg   <- Lux soap, Pack of 3
+images/home-and-body/dettol-soap-pack-of-3.jpg   <- Dettol soap, Pack of 3
+images/home-and-body/key-soap-pack-of-4.jpg   <- Key soap, Pack of 4
+images/home-and-body/toilet-tissue-10-rolls.jpg   <- Toilet tissue, 10 rolls
