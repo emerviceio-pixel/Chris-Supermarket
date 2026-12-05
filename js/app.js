@@ -49,8 +49,6 @@ function waMessage(details) {
 
     var lines = [];
     var total = 0;
-    var itemCount = 0;
-    var firstImageUrl = "";
 
     Object.keys(cart).forEach(function (name) {
         var item = find(name);
@@ -62,38 +60,17 @@ function waMessage(details) {
 
         var subtotal = item.p * quantity;
         total += subtotal;
-        itemCount++;
 
         lines.push(
             "- " + quantity + " x " + item.n + " — GH₵ " + subtotal
         );
-
-        // Capture the first product's public image URL.
-        if (itemCount === 1) {
-            try {
-                firstImageUrl = new URL(item.img, location.href).href;
-            } catch (error) {
-                firstImageUrl = "";
-            }
-        }
     });
-
-    // Only trust real http(s) URLs — skip during local dev.
-    var isPublicUrl =
-        /^https?:\/\//.test(firstImageUrl) &&
-        !/^https?:\/\/(localhost|127\.0\.0\.1|0\.0\.0\.0)/.test(firstImageUrl);
 
     var message =
         "Hello, I would like to place an order.\n\n" +
         "Items:\n" +
         lines.join("\n") + "\n\n" +
         "Total: GH₵ " + total;
-
-    // Attach image URL for single-product orders — WhatsApp
-    // builds a preview card from the first URL it sees.
-    if (itemCount === 1 && isPublicUrl) {
-        message += "\n\nProduct image: " + firstImageUrl;
-    }
 
     if (details && (details.phone || details.location || details.fulfil)) {
         message += "\n\nOrder details:";
@@ -529,60 +506,31 @@ function draw() {
             var index = items.indexOf(item);
 
             return (
-
                 '<article class="card">' +
 
-                    // Product image.
-                    '<div class="thumb" style="--c:' +
-                        item.c +
-                        '" aria-hidden="true">' +
+                    '<div class="thumb" style="--c:' + item.c + '" aria-hidden="true">' +
 
-                        item.e +
+                        '<span class="thumb-emoji">' + item.e + '</span>' +
 
-                        '<img src="' +
-                            item.img +
-                            '" alt="" loading="lazy" ' +
-                            'onerror="this.remove()">' +
+                        '<span class="thumb-loader"></span>' +
+
+                        '<img src="' + item.img + '" alt="" loading="lazy" decoding="async" ' +
+                            'onload="this.parentNode.classList.add(\'is-loaded\')" ' +
+                            'onerror="this.parentNode.classList.add(\'is-failed\')">' +
 
                     '</div>' +
 
-
-                    // Product information.
                     '<div class="body">' +
-
-                        (item.t
-                            ? '<span class="tag">' +
-                                item.t +
-                              '</span>'
-                            : ''
-                        ) +
-
+                        (item.t ? '<span class="tag">' + item.t + '</span>' : '') +
                         '<h3>' + item.n + '</h3>' +
-
-                        '<span class="meta">' +
-                            item.m +
-                        '</span>' +
-
-
-                        // Price and cart button.
+                        '<span class="meta">' + item.m + '</span>' +
                         '<div class="row">' +
-
-                            '<span class="price">' +
-                                'GH₵ ' + item.p +
-                            '</span>' +
-
-                            '<button class="add" data-i="' +
-                                index +
-                                '" type="button">' +
-                                'Add to cart' +
-                            '</button>' +
-
+                            '<span class="price">' + 'GH₵ ' + item.p + '</span>' +
+                            '<button class="add" data-i="' + index + '" type="button">Add to cart</button>' +
                         '</div>' +
-
                     '</div>' +
 
                 '</article>'
-
             );
 
         })
