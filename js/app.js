@@ -1,4 +1,3 @@
-
 // ============================================================
 // SHOP SETTINGS
 // ============================================================
@@ -72,10 +71,10 @@ function waMessage(details) {
         lines.join("\n") + "\n\n" +
         "Total: GH₵ " + total;
 
-    if (details && (details.phone || details.location || details.fulfil)) {
+    if (details && (details.name || details.location || details.fulfil)) {
         message += "\n\nOrder details:";
 
-        if (details.phone)    message += "\nPhone: "      + details.phone;
+        if (details.name)     message += "\nName: "      + details.name;
         if (details.location) message += "\nLocation: "   + details.location;
         if (details.fulfil)   message += "\nFulfilment: " + details.fulfil;
     }
@@ -360,7 +359,7 @@ $("waBtn").addEventListener("click", function (event) {
 
     event.preventDefault();
 
-    $("orderPhone").value    = cust.phone    || "";
+    $("orderName").value     = cust.name     || "";
     $("orderLocation").value = cust.location || "";
 
     Array.prototype.forEach.call(
@@ -394,7 +393,7 @@ $("skipOrder").onclick = function () {
 $("sendOrder").onclick = function () {
 
     cust = {
-        phone:    $("orderPhone").value.trim(),
+        name:     $("orderName").value.trim(),
         location: $("orderLocation").value.trim(),
         fulfil:   (document.querySelector('input[name="fulfil"]:checked') || {}).value || ""
     };
